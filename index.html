@@ -5,182 +5,77 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amr Abd Elrazk | Python & Full-Stack Developer</title>
     <style>
-        /* إعدادات عامة */
-        body {
-            background-color: #121212;
-            color: #e0e0e0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-        
-        /* قسم الترحيب */
-        .hero {
-            text-align: center;
-            padding: 60px 20px;
-            background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
-            border-bottom: 2px solid #3498db;
-            border-radius: 0 0 20px 20px;
-            margin-bottom: 40px;
-        }
-        .hero h1 {
-            color: #fff;
-            font-size: 3em;
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
-        .hero p {
-            color: #a0a0a0;
-            font-size: 1.2em;
-            margin-bottom: 20px;
-        }
-        .skills {
-            margin-top: 20px;
-        }
-        .skill-badge {
-            display: inline-block;
-            background-color: #2c3e50;
-            color: #3498db;
-            padding: 8px 15px;
-            border-radius: 20px;
-            margin: 5px;
-            font-size: 0.9em;
-            border: 1px solid #3498db;
-        }
-
-        /* كروت المشاريع */
-        h2 {
-            text-align: center;
-            color: #fff;
-            margin-bottom: 30px;
-        }
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-        .project-card {
-            background-color: #1e1e1e;
-            border: 1px solid #333;
-            border-radius: 12px;
-            padding: 25px;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
-            border-color: #3498db;
-        }
-        .project-card h3 {
-            color: #3498db;
-            margin-top: 0;
-            font-size: 1.4em;
-        }
-        .project-card p {
-            color: #b0b0b0;
-            font-size: 0.95em;
-            flex-grow: 1;
-        }
-        .buttons {
-            margin-top: 20px;
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .btn {
-            padding: 10px 20px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.9em;
-            transition: 0.2s;
-            text-align: center;
-            flex: 1;
-        }
-        .btn-primary {
-            background-color: #3498db;
-            color: #fff;
-            border: 1px solid #3498db;
-        }
-        .btn-primary:hover {
-            background-color: #2980b9;
-        }
-        .btn-outline {
-            background-color: transparent;
-            color: #3498db;
-            border: 1px solid #3498db;
-        }
-        .btn-outline:hover {
-            background-color: #3498db;
-            color: #fff;
-        }
-
-        /* الفوتر */
-        .footer {
-            text-align: center;
-            padding: 30px;
-            margin-top: 50px;
-            border-top: 1px solid #333;
-            color: #888;
-        }
-        .footer a {
-            color: #3498db;
-            text-decoration: none;
-        }
+        body { background-color: #121212; color: #e0e0e0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .hero { text-align: center; padding: 60px 20px; background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%); border-bottom: 2px solid #3498db; border-radius: 0 0 20px 20px; margin-bottom: 40px; }
+        .hero h1 { color: #fff; font-size: 3em; margin-bottom: 10px; }
+        .hero p { color: #a0a0a0; font-size: 1.2em; margin-bottom: 20px; }
+        .skill-badge { display: inline-block; background-color: #2c3e50; color: #3498db; padding: 8px 15px; border-radius: 20px; margin: 5px; font-size: 0.9em; border: 1px solid #3498db; }
+        h2 { text-align: center; color: #fff; margin-bottom: 30px; }
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .project-card { background-color: #1e1e1e; border: 1px solid #333; border-radius: 12px; padding: 25px; transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: space-between; }
+        .project-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.6); border-color: #3498db; }
+        .project-card h3 { color: #3498db; margin-top: 0; font-size: 1.4em; }
+        .project-card p { color: #b0b0b0; font-size: 0.95em; flex-grow: 1; }
+        .feature-list { padding-right: 20px; font-size: 0.9em; color: #ccc; }
+        .buttons { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn { padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.9em; transition: 0.2s; text-align: center; flex: 1; }
+        .btn-primary { background-color: #3498db; color: #fff; border: 1px solid #3498db; }
+        .btn-primary:hover { background-color: #2980b9; }
+        .btn-outline { background-color: transparent; color: #3498db; border: 1px solid #3498db; }
+        .btn-outline:hover { background-color: #3498db; color: #fff; }
+        .footer { text-align: center; padding: 30px; margin-top: 50px; border-top: 1px solid #333; color: #888; }
+        .footer a { color: #3498db; text-decoration: none; }
     </style>
 </head>
 <body>
-
-    <!-- قسم الترحيب -->
     <div class="hero">
         <div class="container">
             <h1>Amr Abd Elrazk</h1>
-            <p>مطور بايثون وأنظمة ويب متكاملة</p>
-            <div class="skills">
+            <p>مطور بايثون وأنظمة إدارة متكاملة</p>
+            <div>
                 <span class="skill-badge">Python</span>
-                <span class="skill-badge">Django / Flask</span>
-                <span class="skill-badge">Laravel</span>
-                <span class="skill-badge">React.js</span>
+                <span class="skill-badge">Tkinter</span>
+                <span class="skill-badge">SQLite</span>
                 <span class="skill-badge">Web Scraping</span>
+                <span class="skill-badge">Excel Automation</span>
             </div>
         </div>
     </div>
 
-    <!-- قسم المشاريع -->
     <div class="container">
         <h2>أهم الخدمات والمشاريع</h2>
         <div class="project-grid">
 
-            <!-- المشروع الأول: المخازن بايثون -->
+            <!-- مشروع المخازن Python -->
             <div class="project-card">
-                <h3>نظام إدارة المخازن والأصول</h3>
-                <p>نظام متكامل لإدارة المخازن والعهد والأصول داخل الشركات. مبني بلغة Python لتسهيل عمليات الجرد والتتبع بكفاءة.</p>
+                <h3>نظام إدارة المخازن والأصول (سطح مكتب)</h3>
+                <p>نظام متكامل لإدارة المخازن والعهد والأصول داخل الشركات. مبني بلغة Python.</p>
+                <ul class="feature-list">
+                    <li>تسجيل دخول وصلاحيات (Admin/Editor/Viewer).</li>
+                    <li>إدارة الموظفين، الموردين، والأصناف.</li>
+                    <li>أذونات (إضافة، صرف، إرجاع، استبعاد).</li>
+                    <li>11+ تقرير جاهز وتصدير Excel / PDF.</li>
+                    <li>حماية الجهاز (HWID) + توليد أكواد تفعيل.</li>
+                    <li>واجهة عربية RTL — ثيم داكن.</li>
+                </ul>
                 <div class="buttons">
-                    <a href="#" class="btn btn-primary" style="background-color: #444; border-color: #444; cursor: not-allowed;">الديمو قريباً</a>
+                    <a href="https://github.com/Amrabdelrazk/stor" target="_blank" class="btn btn-primary">شاهد الكود</a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=amrabdelrazk2022@gmail.com&su=طلب%20نظام%20إدارة%20مخازن" target="_blank" class="btn btn-outline">اطلب النظام</a>
                 </div>
             </div>
 
-            <!-- المشروع الثاني: استخراج البيانات -->
+            <!-- استخراج البيانات -->
             <div class="project-card">
                 <h3>استخراج البيانات (Web Scraping)</h3>
                 <p>استخراج البيانات العامة من المواقع الإلكترونية وتحويلها إلى ملفات Excel منظمة. التزام تام بالضوابط القانونية.</p>
                 <div class="buttons">
                     <a href="https://github.com/Amrabdelrazk/Python-Web-Scraper" target="_blank" class="btn btn-primary">شاهد الكود</a>
-                    <!-- زرار يفتح الإيميل بدون فتح برنامج الأوت لوك مباشرة، أو تقدر تنسخ الإيميل -->
                     <a href="https://mail.google.com/mail/?view=cm&fs=1&to=amrabdelrazk2022@gmail.com&su=طلب%20خدمة%20استخراج%20بيانات" target="_blank" class="btn btn-outline">اطلب الخدمة</a>
                 </div>
             </div>
 
-            <!-- المشروع الثالث: تنظيف الإكسيل -->
+            <!-- تنظيف الإكسيل -->
             <div class="project-card">
                 <h3>أداة تنظيف الإكسيل</h3>
                 <p>سكريبت بايثون لتنظيف ملفات الإكسيل من المسافات الزائدة والصفوف الفارغة، وتجهيزها للتحليل في وقت قياسي.</p>
@@ -193,13 +88,11 @@
         </div>
     </div>
 
-    <!-- الفوتر -->
     <div class="footer">
         <div class="container">
             <p>للتواصل المباشر: <a href="mailto:amrabdelrazk2022@gmail.com">amrabdelrazk2022@gmail.com</a></p>
             <p>تابعني على <a href="https://github.com/Amrabdelrazk" target="_blank">GitHub</a></p>
         </div>
     </div>
-
 </body>
 </html>
