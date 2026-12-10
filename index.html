@@ -1,18 +1,137 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <title>amr - Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amr Abd Elrazk | Portfolio</title>
+    <style>
+        /* إعدادات الخطوط والألوان العامة */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        /* تنسيق الاسم */
+        h1 {
+            color: #1a252f;
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        /* بادج المهارات */
+        .skills {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+        /* تنسيق المشاريع */
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        .project {
+            border: 1px solid #e0e0e0;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+        .project:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-color: #bbdefb;
+            background: #ffffff;
+        }
+        .project h3 {
+            margin-top: 0;
+            color: #1565c0;
+        }
+        .project p {
+            color: #555;
+        }
+        /* الروابط */
+        a {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+        a:hover {
+            color: #1a5276;
+            text-decoration: underline;
+        }
+        /* الفوتر (التواصل) */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+        }
+        .footer p {
+            margin: 5px 0;
+        }
+    </style>
 </head>
 <body>
-  <h1>اسمك</h1>
-  <p>مطور برمجيات | أعرف TypeScript, Python, SAS</p>
 
-  <h2>مشروعي الأول</h2>
-  <p>ماذا يفعل هذا المشروع، ما التقنيات المستخدمة، وما النتيجة.</p>
-  <a href="رابط-الكود-على-GitHub">شاهد الكود</a>
+    <div class="container">
+        <!-- الهيدر -->
+        <h1>Amr Abd Elrazk</h1>
+        <div class="subtitle">مطور برمجيات | Full-Stack Developer</div>
+        
+        <!-- المهارات -->
+        <div class="skills">
+            TypeScript | Python | SAS | JavaScript
+        </div>
 
-  <h2>اتصل بي</h2>
-  <p>البريد الإلكتروني: your@email.com</p>
+        <!-- قسم المشاريع -->
+        <h2>أهم المشاريع</h2>
+
+        <div class="project">
+            <h3>أداة أتمتة البيانات (Data Automation Tool)</h3>
+            <p>تطوير سكريبت بلغة Python لاستخراج وتنظيف البيانات آلياً، مما وفر ساعات من العمل اليدوي اليومي. تم استخدام مكتبات مثل Pandas و BeautifulSoup للتعامل مع البيانات بكفاءة عالية.</p>
+            <a href="https://github.com/Amrabdelrazk" target="_blank">شاهد الكود على GitHub ←</a>
+        </div>
+
+        <div class="project">
+            <h3>لوحة تحكم SAS (SAS Dashboard)</h3>
+            <p>كتابة وتطوير ماكرو (Macros) معقدة لتوليد تقارير دورية تلقائياً باستخدام لغة SAS، مما ساعد في تسريع اتخاذ القرار بناءً على البيانات وتقليل الأخطاء البشرية.</p>
+            <a href="https://github.com/Amrabdelrazk" target="_blank">شاهد الكود على GitHub ←</a>
+        </div>
+
+        <!-- الفوتر -->
+        <div class="footer">
+            <p>يسعدني تواصلك معي عبر البريد الإلكتروني:</p>
+            <p><a href="mailto:amrabdelrazk2022@gmail.com">amrabdelrazk2022@gmail.com</a></p>
+            <p style="margin-top: 15px;">تابعني على <a href="https://github.com/Amrabdelrazk" target="_blank">GitHub</a></p>
+        </div>
+    </div>
+
 </body>
 </html>
