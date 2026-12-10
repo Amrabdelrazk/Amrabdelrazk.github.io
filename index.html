@@ -4,237 +4,80 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amr Abd Elrazk | Python Developer</title>
-    <!-- استدعاء خط Cairo من جوجل -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-color: #0f172a;
             --card-bg: #1e293b;
             --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --text-muted: #cbd5e1;
             --accent: #38bdf8;
-            --accent-hover: #0ea5e9;
             --border-color: #334155;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
             font-family: 'Cairo', sans-serif;
-            line-height: 1.6;
+            line-height: 1.8;
             overflow-x: hidden;
+            font-size: 18px; /* الخط كبير وواضح */
         }
-
-        /* قسم الترحيب (Hero) */
         .hero {
-            min-height: 80vh;
+            min-height: 85vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 20px;
-            position: relative;
+            padding: 40px 20px;
             background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
         }
-
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            letter-spacing: -1px;
-        }
-
-        .hero h1 span {
-            color: var(--accent);
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin-bottom: 30px;
-        }
-
-        /* بادجات المهارات */
-        .skills-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 40px;
-        }
-
+        .hero h1 { font-size: 4.5rem; font-weight: 800; margin-bottom: 20px; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { font-size: 1.5rem; color: var(--text-muted); max-width: 800px; margin-bottom: 40px; }
+        .skills-container { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-bottom: 50px; }
         .skill-badge {
             background: rgba(56, 189, 248, 0.1);
             color: var(--accent);
             border: 1px solid var(--accent);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 700;
             transition: all 0.3s ease;
         }
-
-        .skill-badge:hover {
-            background: var(--accent);
-            color: #000;
-        }
-
-        /* الأزرار */
-        .btn {
-            padding: 12px 28px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 1rem;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            display: inline-block;
-            font-family: 'Cairo', sans-serif;
-        }
-
-        .btn-primary {
-            background-color: var(--accent);
-            color: #000;
-            border: 2px solid var(--accent);
-        }
-
-        .btn-primary:hover {
-            background-color: transparent;
-            color: var(--accent);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
-        }
-
-        /* قسم المشاريع */
-        .projects-section {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 80px 20px;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 50px;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: var(--accent);
-            border-radius: 2px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 30px;
-            transition: all 0.4s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        .card h3 {
-            color: var(--accent);
-            font-size: 1.4rem;
-            margin-bottom: 15px;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            flex-grow: 1;
-            margin-bottom: 20px;
-            font-size: 0.95rem;
-        }
-
-        .card .buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: auto;
-        }
-
-        .card .btn {
-            padding: 10px 15px;
-            font-size: 0.9rem;
-            flex: 1;
-            text-align: center;
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            color: var(--accent);
-            border: 1px solid var(--accent);
-        }
-
-        .btn-outline:hover {
-            background-color: var(--accent);
-            color: #000;
-        }
-
-        .btn-gmail {
-            background-color: #ea4335;
-            color: #fff;
-            border: 1px solid #ea4335;
-        }
-
-        .btn-gmail:hover {
-            background-color: #d33828;
-            color: #fff;
-        }
-
-        /* الفوتر */
-        .footer {
-            text-align: center;
-            padding: 40px 20px;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-muted);
-            margin-top: 50px;
-        }
-
-        .footer a {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 700;
-        }
-
-        /* تأثيرات الموبايل */
+        .skill-badge:hover { background: var(--accent); color: #000; }
+        .btn { padding: 15px 35px; border-radius: 10px; font-weight: 700; font-size: 1.2rem; text-decoration: none; transition: all 0.3s ease; cursor: pointer; display: inline-block; font-family: 'Cairo', sans-serif; }
+        .btn-primary { background-color: var(--accent); color: #000; border: 2px solid var(--accent); }
+        .btn-primary:hover { background-color: transparent; color: var(--accent); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2); }
+        .projects-section { max-width: 1200px; margin: 0 auto; padding: 100px 20px; }
+        .section-title { text-align: center; font-size: 3rem; font-weight: 800; margin-bottom: 60px; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); width: 100px; height: 5px; background: var(--accent); border-radius: 3px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+        .card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 40px; transition: all 0.4s ease; display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-10px); border-color: var(--accent); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); }
+        .card h3 { color: var(--accent); font-size: 1.8rem; font-weight: 700; margin-bottom: 20px; }
+        .card p { color: var(--text-muted); flex-grow: 1; margin-bottom: 30px; font-size: 1.1rem; }
+        .card .buttons { display: flex; gap: 15px; }
+        .card .btn { padding: 12px 20px; font-size: 1rem; flex: 1; text-align: center; }
+        .btn-outline { background-color: transparent; color: var(--accent); border: 1px solid var(--accent); }
+        .btn-outline:hover { background-color: var(--accent); color: #000; }
+        .btn-gmail { background-color: #ea4335; color: #fff; border: 1px solid #ea4335; }
+        .btn-gmail:hover { background-color: #d33828; color: #fff; }
+        .footer { text-align: center; padding: 50px 20px; border-top: 1px solid var(--border-color); color: var(--text-muted); margin-top: 50px; font-size: 1.1rem; }
+        .footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .hero p { font-size: 1rem; }
-            .projects-section { padding: 40px 20px; }
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.2rem; }
+            .section-title { font-size: 2rem; }
+            .card h3 { font-size: 1.5rem; }
+            .projects-section { padding: 60px 15px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- قسم الترحيب -->
     <header class="hero">
         <h1>أنا <span>عمرو عبد الرازق</span></h1>
         <p>مطور بايثون وأنظمة متكاملة. أبني حلول برمجية قوية (Desktop & Web) بأداء عالي وتصميم عصري.</p>
@@ -251,19 +94,18 @@
         <a href="#projects" class="btn btn-primary">استكشف أعمالي ↓</a>
     </header>
 
-    <!-- قسم المشاريع -->
     <main id="projects" class="projects-section">
         <h2 class="section-title">أهم المشاريع</h2>
         
         <div class="grid">
 
-            <!-- مشروع المخازن -->
+            <!-- مشروع المخازن الجديد -->
             <div class="card">
                 <h3>نظام إدارة المخازن والأصول</h3>
                 <p>نظام متكامل لإدارة المخازن والعهد مبني بلغة Python. يتميز بنظام صلاحيات متقدم، إدارة السيريالات، تصدير التقارير، وحماية الجهاز (HWID).</p>
                 <div class="buttons">
-                    <!-- غير كلمة (اسم-الريبو) بإسم الريبو الجديد اللي إنت عملته -->
-                    <a href="https://github.com/Amrabdelrazk/اسم-الريبو-الجديد" target="_blank" class="btn btn-outline">شاهد الكود</a>
+                    <!-- ضفت اللينك الجديد هنا -->
+                    <a href="https://github.com/Amrabdelrazk/WarehousePro_v2" target="_blank" class="btn btn-outline">شاهد الكود</a>
                     <a href="https://mail.google.com/mail/?view=cm&fs=1&to=amrabdelrazk2022@gmail.com&su=استفسار%20عن%20نظام%20المخازن" target="_blank" class="btn btn-gmail">اطلب النظام</a>
                 </div>
             </div>
@@ -291,7 +133,6 @@
         </div>
     </main>
 
-    <!-- الفوتر -->
     <footer class="footer">
         <p>© 2024 عمرو عبد الرازق. جميع الحقوق محفوظة.</p>
         <p>تواصل معي: <a href="mailto:amrabdelrazk2022@gmail.com">amrabdelrazk2022@gmail.com</a></p>
