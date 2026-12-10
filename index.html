@@ -11,51 +11,56 @@
         .subtitle { color: #7f8c8d; font-size: 1.2em; margin-bottom: 25px; font-weight: 500; }
         .skills { background: #e3f2fd; color: #1565c0; padding: 10px 20px; border-radius: 30px; display: inline-block; margin-bottom: 30px; font-weight: bold; font-size: 0.95em; }
         h2 { color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 40px; }
-        .project { border: 1px solid #e0e0e0; padding: 25px; border-radius: 10px; margin-bottom: 20px; transition: all 0.3s ease; background: #fafafa; }
-        .project:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-color: #bbdefb; background: #fff; }
-        .project h3 { margin-top: 0; color: #1565c0; }
-        .project p { color: #555; }
+        .service { border: 1px solid #e0e0e0; padding: 25px; border-radius: 10px; margin-bottom: 20px; transition: all 0.3s ease; background: #fafafa; }
+        .service:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-color: #bbdefb; background: #fff; }
+        .service h3 { margin-top: 0; color: #1565c0; }
+        .service p { color: #555; }
         a { color: #2980b9; text-decoration: none; font-weight: bold; transition: color 0.2s; }
         a:hover { color: #1a5276; text-decoration: underline; }
         .footer { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #eee; color: #7f8c8d; }
         .footer p { margin: 5px 0; }
         .badge-ready { background: #27ae60; color: white; font-size: 0.8em; padding: 3px 8px; border-radius: 4px; margin-right: 10px; vertical-align: middle; }
-        .badge-wip { background: #f39c12; color: white; font-size: 0.8em; padding: 3px 8px; border-radius: 4px; margin-right: 10px; vertical-align: middle; }
-        .links { margin-top: 15px; }
-        .links a { margin-left: 15px; background: #333; color: #fff; padding: 8px 15px; border-radius: 5px; text-decoration: none; font-size: 0.9em; }
-        .links a:hover { background: #555; }
+        .links { margin-top: 15px; display: flex; gap: 10px; }
+        .btn-order { background: #e67e22; color: #fff; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; display: inline-block; transition: 0.3s; }
+        .btn-order:hover { background: #d35400; color: #fff; }
     </style>
 </head>
 <body>
 
     <div class="container">
         <h1>Amr Abd Elrazk</h1>
-        <div class="subtitle">مطور برمجيات | Python & Full-Stack</div>
+        <div class="subtitle">مطور برمجيات | أتمتة المهام واستخراج البيانات</div>
         
         <div class="skills">
-            Python | React.js | Laravel | TypeScript | SAS
+            Python | Data Scraping | Laravel | React.js | Excel Automation
         </div>
 
-        <h2>أهم المشاريع</h2>
+        <h2>الخدمات التي أقدمها</h2>
 
-        <!-- المشروع الأول (الجاهز للبيع) -->
-        <div class="project">
-            <h3>أداة تنظيف ملفات الإكسيل (Excel Cleaner) <span class="badge-ready">جاهز للاستخدام</span></h3>
-            <p>سكريبت احترافي بلغة Python يقوم بمعالجة وتنظيف ملفات الإكسيل تلقائياً. الأداة تزيل الصفوف الفارغة والمسافات الزائدة من النصوص، مما يوفر ساعات من العمل اليدوي ويهيئ البيانات للتحليل.</p>
+        <!-- خدمة تنظيف الإكسيل -->
+        <div class="service">
+            <h3>1. تنظيف وتنسيق ملفات الإكسيل (Excel Data Cleaner)</h3>
+            <p>هل عندك ملف إكسيل مليان مسافات زيادة أو صفوف فاضية أو بيانات مش منظمة؟ سأقوم باستخدام سكريبت Python مخصص لتنظيف وتنسيق ملفك تلقائياً، مما يوفر عليك ساعات من العمل اليدوي ويهيئ بياناتك للتحليل.</p>
             <div class="links">
-                <a href="https://github.com/Amrabdelrazk/Python-Excel-Cleaner" target="_blank">شاهد الكود على GitHub</a>
-                <!-- لو عملت الخدمة على خمسات، هتحط لينك الخدمة هنا -->
-                <a href="#" target="_blank" style="background: #f39c12;">اطلب الخدمة (قريباً)</a>
+                <a href="mailto:amrabdelrazk2022@gmail.com?subject=طلب خدمة تنظيف إكسيل" class="btn-order">اطلب الخدمة الآن 🚀</a>
             </div>
         </div>
 
-        <!-- المشروع الثاني (قيد التطوير) -->
-        <div class="project">
-            <h3>نظام إدارة المخازن والأصول <span class="badge-wip">قيد التطوير</span></h3>
-            <p>مشروع متكامل (Full-Stack) لإدارة المخازن والعهد. الواجهة الأمامية (React.js) توفر لوحة تحكم تفاعلية، والواجهة الخلفية (Laravel) توفر RESTful APIs قوية.</p>
+        <!-- خدمة استخراج البيانات -->
+        <div class="service">
+            <h3>2. استخراج البيانات من المواقع (Web Scraping) <span class="badge-ready">قانوني وآمن</span></h3>
+            <p>سأقوم بجمع واستخراج البيانات <strong>العامة</strong> من المواقع الإلكترونية (مثل الأسعار، بيانات المنتجات، الإحصائيات، أو البيانات الصحفية) وتحويلها إلى ملف Excel منظم. <strong>ملاحظة هامة:</strong> لا أقوم بجمع أي بيانات شخصية (أرقام هواتف أو إيميلات أفراد) لضمان الالتزام القانوني وحماية الخصوصية.</p>
             <div class="links">
-                <a href="https://github.com/Amrabdelrazk/inventory-frontend" target="_blank">كود الـ Frontend</a>
-                <a href="https://github.com/Amrabdelrazk/inventory-backend" target="_blank">كود الـ Backend</a>
+                <a href="mailto:amrabdelrazk2022@gmail.com?subject=طلب خدمة استخراج بيانات" class="btn-order">اطلب الخدمة الآن 🚀</a>
+            </div>
+        </div>
+
+        <!-- نظام المخازن (كمشروع سابق) -->
+        <div class="service">
+            <h3>3. تطوير أنظمة الويب المتكاملة (Full-Stack Development)</h3>
+            <p>أعمل على بناء أنظمة ويب متكاملة (مثل نظام إدارة المخازن والأصول). الواجهة الأمامية باستخدام React.js، والخلفية باستخدام Laravel. (المشروع قيد التطوير حالياً، ومتاح للاستفسار).</p>
+            <div class="links">
+                <a href="mailto:amrabdelrazk2022@gmail.com?subject=استفسار عن تطوير نظام ويب" class="btn-order">تواصل معي للاستفسار</a>
             </div>
         </div>
 
