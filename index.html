@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أحمد المبرمج | معرض الأعمال</title>
+<title>عمرو عبد الرازق | معرض الأعمال</title>
 
 <!-- ✅ رابط خط Cairo الصحيح -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -212,6 +212,113 @@
     color:var(--primary);
     transform:translateY(-3px);
   }
+
+  /* ===== شريط العد التنازلي ===== */
+  .countdown-banner{
+    background: linear-gradient(135deg, rgba(56,189,248,.12), rgba(167,139,250,.12));
+    border: 1px solid rgba(56,189,248,.3);
+    border-radius: 20px;
+    padding: 32px 24px;
+    margin: 0 auto 60px;
+    max-width: 720px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(56,189,248,.15);
+  }
+
+  .countdown-banner::before{
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(56,189,248,.1), transparent 30%);
+    animation: rotate 8s linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes rotate{
+    to{ transform: rotate(360deg); }
+  }
+
+  .countdown-banner > *{ position: relative; z-index: 1; }
+
+  .countdown-title{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 20px;
+  }
+
+  .countdown-title .pulse{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 0 rgba(56,189,248,.7);
+    animation: pulse 1.8s infinite;
+  }
+
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(56,189,248,.7); }
+    70%{ box-shadow: 0 0 0 12px rgba(56,189,248,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(56,189,248,0); }
+  }
+
+  .countdown-timer{
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .countdown-box{
+    background: rgba(11,17,32,.7);
+    border: 1px solid rgba(56,189,248,.25);
+    border-radius: 14px;
+    padding: 16px 12px;
+    min-width: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: transform .25s, border-color .25s;
+  }
+
+  .countdown-box:hover{
+    transform: translateY(-4px);
+    border-color: var(--primary);
+  }
+
+  .countdown-box .num{
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg,var(--primary),var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .countdown-box .label{
+    font-size: .75rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .countdown-note{
+    margin-top: 18px;
+    font-size: .88rem;
+    color: var(--muted);
+  }
+
+  .countdown-note strong{ color: var(--primary); }
 
   /* ===== عناوين الأقسام ===== */
   section{ padding:80px 0; }
@@ -477,6 +584,8 @@
   @media (max-width: 500px){
     .projects-grid{ grid-template-columns:1fr; }
     .hero{ padding:70px 0 60px; }
+    .countdown-box{ min-width:70px; padding:12px 8px; }
+    .countdown-box .num{ font-size:1.5rem; }
   }
 </style>
 </head>
@@ -485,7 +594,7 @@
 <!-- ===== الهيدر ===== -->
 <header>
   <div class="container nav">
-    <a href="#" class="logo"><i class="fa-solid fa-code"></i> أحمد.ديف</a>
+    <a href="#" class="logo"><i class="fa-solid fa-code"></i> عمرو.ديف</a>
 
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">الرئيسية</a></li>
@@ -505,11 +614,39 @@
 <section class="hero" id="home">
   <div class="container">
     <div class="badge"><i class="fa-solid fa-circle-check"></i> متاح للعمل الحر</div>
-    <h1>مرحباً، أنا <span class="grad">أحمد</span><br>مطوّر برمجيات متكامل</h1>
+    <h1>مرحباً، أنا <span class="grad">عمرو عبد الرازق</span><br>مطوّر برمجيات متكامل</h1>
     <p>أبني تطبيقات سطح مكتب بـ Python، وأدوات Scraping ذكية، وواجهات ويب حديثة باستخدام Laravel و React.</p>
     <div class="hero-actions">
       <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-briefcase"></i> شاهد أعمالي</a>
       <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> تواصل معي</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== شريط العد التنازلي ===== -->
+<section style="padding:0 0 40px;">
+  <div class="container">
+    <div class="countdown-banner">
+      <div class="countdown-title">
+        <span class="pulse"></span>
+        <i class="fa-solid fa-rocket"></i>
+        الموقع قيد التطوير
+      </div>
+      <div class="countdown-timer" id="countdownTimer">
+        <div class="countdown-box">
+          <span class="num" id="hours">13</span>
+          <span class="label">ساعة</span>
+        </div>
+        <div class="countdown-box">
+          <span class="num" id="minutes">00</span>
+          <span class="label">دقيقة</span>
+        </div>
+        <div class="countdown-box">
+          <span class="num" id="seconds">00</span>
+          <span class="label">ثانية</span>
+        </div>
+      </div>
+      <p class="countdown-note">سيتم إطلاق النسخة الكاملة خلال <strong>13 ساعة</strong> — ثم تبدأ دورة جديدة تلقائياً</p>
     </div>
   </div>
 </section>
@@ -670,7 +807,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <h3>أحمد.ديف</h3>
+        <h3>عمرو عبد الرازق</h3>
         <p>مطوّر برمجيات شغوف ببناء حلول عملية وأنيقة. متاح للمشاريع الحرة والتعاون.</p>
         <div class="socials">
           <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
@@ -692,7 +829,7 @@
       <div class="footer-col">
         <h4>تواصل</h4>
         <ul>
-          <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+          <li><a href="mailto:amr@example.com">amr@example.com</a></li>
           <li><a href="#">+20 100 000 0000</a></li>
           <li><a href="#">القاهرة، مصر</a></li>
         </ul>
@@ -700,7 +837,7 @@
     </div>
 
     <div class="footer-bottom">
-      &copy; <span id="year"></span> أحمد.ديف — جميع الحقوق محفوظة.
+      &copy; <span id="year"></span> عمرو عبد الرازق — جميع الحقوق محفوظة.
     </div>
   </div>
 </footer>
@@ -717,7 +854,6 @@
     icon.classList.toggle('fa-xmark');
   });
 
-  /* إغلاق القائمة عند النقر على رابط */
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       navLinks.classList.remove('open');
@@ -742,7 +878,6 @@
         const match = filter === 'all' || card.dataset.category === filter;
         card.classList.toggle('hide', !match);
         if (match) {
-          // إعادة تشغيل أنيميشن الظهور
           card.style.animation = 'none';
           void card.offsetWidth;
           card.style.animation = 'fadeIn .45s ease';
@@ -753,6 +888,48 @@
 
   /* ===== سنة التذييل ===== */
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ============================================
+     ✅ العد التنازلي 13 ساعة + إعادة تشغيل تلقائي
+     ============================================ */
+  const COUNTDOWN_HOURS = 13;
+  const CYCLE_MS = COUNTDOWN_HOURS * 60 * 60 * 1000;
+
+  const hoursEl = document.getElementById('hours');
+  const minutesEl = document.getElementById('minutes');
+  const secondsEl = document.getElementById('seconds');
+
+  // نحسب نقطة البداية من الوقت الحالي (يمكن استبدالها بتوقيت ثابت لو أردت مزامنة بين الزوار)
+  let cycleStart = Date.now();
+
+  function pad(num){
+    return String(num).padStart(2, '0');
+  }
+
+  function updateCountdown(){
+    const now = Date.now();
+    let elapsed = now - cycleStart;
+
+    // ✅ إعادة التشغيل التلقائي عند اكتمال الدورة
+    if (elapsed >= CYCLE_MS) {
+      cycleStart = now;           // ابدأ دورة جديدة
+      elapsed = 0;
+    }
+
+    const remaining = CYCLE_MS - elapsed;
+
+    const totalSeconds = Math.floor(remaining / 1000);
+    const hours   = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    hoursEl.textContent   = pad(hours);
+    minutesEl.textContent = pad(minutes);
+    secondsEl.textContent = pad(seconds);
+  }
+
+  updateCountdown();                    // عرض فوري
+  setInterval(updateCountdown, 1000);  // تحديث كل ثانية
 </script>
 
 </body>
