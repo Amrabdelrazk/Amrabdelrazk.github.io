@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="معرض أعمال عمرو عبد الرازق - مطوّر برمجيات متكامل">
+  <meta name="author" content="Amr Abdelrazk">
+  <title>عمرو عبد الرازق | معرض الأعمال</title>
+
+  <!-- ✅ خط Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+  <!-- ✅ Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- ✅ ملف CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== الهيدر ===== -->
+<header>
+  <div class="container nav">
+    <a href="#" class="logo"><i class="fa-solid fa-code"></i> عمرو.ديف</a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#skills">المهارات</a></li>
+      <li><a href="#projects">المشاريع</a></li>
+      <li><a href="#contact">تواصل</a></li>
+    </ul>
+
+    <!-- زر قائمة الموبايل -->
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="badge"><i class="fa-solid fa-circle-check"></i> متاح للعمل الحر</div>
+    <h1>مرحباً، أنا <span class="grad">عمرو عبد الرازق</span><br>مطوّر برمجيات متكامل</h1>
+    <p>أبني تطبيقات سطح مكتب بـ Python، وأدوات Scraping ذكية، وواجهات ويب حديثة باستخدام Laravel و React.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-briefcase"></i> شاهد أعمالي</a>
+      <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> تواصل معي</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== شريط العد التنازلي ===== -->
+<section class="countdown-section">
+  <div class="container">
+    <div class="countdown-banner">
+      <div class="countdown-title">
+        <span class="pulse"></span>
+        <i class="fa-solid fa-rocket"></i>
+        الموقع قيد التطوير
+      </div>
+      <div class="countdown-timer" id="countdownTimer">
+        <div class="countdown-box">
+          <span class="num" id="hours">13</span>
+          <span class="label">ساعة</span>
+        </div>
+        <div class="countdown-box">
+          <span class="num" id="minutes">00</span>
+          <span class="label">دقيقة</span>
+        </div>
+        <div class="countdown-box">
+          <span class="num" id="seconds">00</span>
+          <span class="label">ثانية</span>
+        </div>
+      </div>
+      <p class="countdown-note">سيتم إطلاق النسخة الكاملة خلال <strong>13 ساعة</strong> — ثم تبدأ دورة جديدة تلقائياً</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== المهارات ===== -->
+<section id="skills">
+  <div class="container">
+    <div class="section-title">
+      <h2>المهارات والتقنيات</h2>
+      <p>الأدوات التي أستخدمها يومياً لبناء حلول احترافية</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card"><i class="fa-brands fa-python"></i><span>Python</span></div>
+      <div class="skill-card"><i class="fa-solid fa-window-restore"></i><span>Tkinter</span></div>
+      <div class="skill-card"><i class="fa-solid fa-spider"></i><span>Web Scraping</span></div>
+      <div class="skill-card"><i class="fa-brands fa-laravel"></i><span>Laravel</span></div>
+      <div class="skill-card"><i class="fa-brands fa-react"></i><span>React</span></div>
+      <div class="skill-card"><i class="fa-solid fa-database"></i><span>MySQL</span></div>
+      <div class="skill-card"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
+      <div class="skill-card"><i class="fa-brands fa-git-alt"></i><span>Git</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== المشاريع ===== -->
+<section id="projects">
+  <div class="container">
+    <div class="section-title">
+      <h2>أحدث المشاريع</h2>
+      <p>مجموعة مختارة من أعمالي الأخيرة</p>
+    </div>
+
+    <!-- أزرار الفلترة -->
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">الكل</button>
+      <button class="filter-btn" data-filter="python">Python</button>
+      <button class="filter-btn" data-filter="web">ويب</button>
+      <button class="filter-btn" data-filter="scraping">Scraping</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+
+      <!-- مشروع 1 -->
+      <article class="project-card" data-category="python">
+        <div class="project-thumb"><i class="fa-solid fa-window-restore"></i></div>
+        <div class="project-body">
+          <h3>نظام إدارة المخزون</h3>
+          <p>تطبيق سطح مكتب بـ Python و Tkinter لإدارة المخزون مع قاعدة بيانات SQLite وتقارير PDF.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Tkinter</span>
+            <span class="tag">SQLite</span>
+          </div>
+          <div class="project-actions">
+            <a href="#" class="btn btn-primary"><i class="fa-solid fa-eye"></i> معاينة</a>
+            <a href="#" class="btn btn-outline"><i class="fa-brands fa-github"></i> الكود</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- مشروع 2 -->
+      <article class="project-card" data-category="scraping">
+        <div class="project-thumb alt1"><i class="fa-solid fa-spider"></i></div>
+        <div class="project-body">
+          <h3>أداة Scraping للأسعار</h3>
+          <p>سكربت Python يجمع أسعار المنتجات من عدة متاجر ويصدّرها إلى Excel مع جدولة تلقائية.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">BeautifulSoup</span>
+            <span class="tag">Selenium</span>
+          </div>
+          <div class="project-actions">
+            <a href="#" class="btn btn-primary"><i class="fa-solid fa-eye"></i> معاينة</a>
+            <a href="#" class="btn btn-outline"><i class="fa-brands fa-github"></i> الكود</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- مشروع 3 -->
+      <article class="project-card" data-category="web">
+        <div class="project-thumb alt2"><i class="fa-brands fa-laravel"></i></div>
+        <div class="project-body">
+          <h3>لوحة تحكم Laravel</h3>
+          <p>لوحة إدارة متكاملة بـ Laravel 11 مع نظام صلاحيات متعدد المستويات و REST API.</p>
+          <div class="tags">
+            <span class="tag">Laravel</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Tailwind</span>
+          </div>
+          <div class="project-actions">
+            <a href="#" class="btn btn-primary"><i class="fa-solid fa-eye"></i> معاينة</a>
+            <a href="#" class="btn btn-outline"><i class="fa-brands fa-github"></i> الكود</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- مشروع 4 -->
+      <article class="project-card" data-category="web">
+        <div class="project-thumb alt3"><i class="fa-brands fa-react"></i></div>
+        <div class="project-body">
+          <h3>متجر إلكتروني React</h3>
+          <p>واجهة متجر حديثة بـ React + Vite مع سلة مشتريات ودعم الوضع الليلي.</p>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">Vite</span>
+            <span class="tag">Context API</span>
+          </div>
+          <div class="project-actions">
+            <a href="#" class="btn btn-primary"><i class="fa-solid fa-eye"></i> معاينة</a>
+            <a href="#" class="btn btn-outline"><i class="fa-brands fa-github"></i> الكود</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- مشروع 5 -->
+      <article class="project-card" data-category="python">
+        <div class="project-thumb alt4"><i class="fa-solid fa-robot"></i></div>
+        <div class="project-body">
+          <h3>بوت تيليجرام</h3>
+          <p>بوت تيليجرام بـ Python يقدّم خدمة ترجمة وتلخيص نصوص مع دعم الصور.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Telegram API</span>
+            <span class="tag">OpenAI</span>
+          </div>
+          <div class="project-actions">
+            <a href="#" class="btn btn-primary"><i class="fa-solid fa-eye"></i> معاينة</a>
+            <a href="#" class="btn btn-outline"><i class="fa-brands fa-github"></i> الكود</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- مشروع 6 -->
+      <article class="project-card" data-category="scraping">
+        <div class="project-thumb"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="project-body">
+          <h3>تحليل بيانات تلقائي</h3>
+          <p>أداة تجمع بيانات وتنظّفها بـ Pandas وتُنشئ تقارير بيانية تفاعلية.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Matplotlib</span>
+          </div>
+          <div class="project-actions">
+            <a href="#" class="btn btn-primary"><i class="fa-solid fa-eye"></i> معاينة</a>
+            <a href="#" class="btn btn-outline"><i class="fa-brands fa-github"></i> الكود</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ✅ مشروع React -->
+      <article class="project-card" data-category="web">
+        <div class="project-thumb alt4"><i class="fa-brands fa-react"></i></div>
+        <div class="project-body">
+          <h3>تطبيق إدارة المهام (Todo App)</h3>
+          <p>تطبيق React خفيف لإدارة المهام اليومية مع إضافة/حذف/تعديل، فلترة، وحفظ تلقائي في localStorage.</p>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">Hooks</span>
+            <span class="tag">localStorage</span>
+            <span class="tag">CSS</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://YOUR-SITE.netlify.app" target="_blank" rel="noopener" class="btn btn-primary">
+              <i class="fa-solid fa-eye"></i> معاينة
+            </a>
+            <a href="https://github.com/USERNAME/todo-app-react" target="_blank" rel="noopener" class="btn btn-outline">
+              <i class="fa-brands fa-github"></i> الكود
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== التذييل ===== -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>عمرو عبد الرازق</h3>
+        <p>مطوّر برمجيات شغوف ببناء حلول عملية وأنيقة. متاح للمشاريع الحرة والتعاون.</p>
+        <div class="socials">
+          <a href="https://github.com/USERNAME" target="_blank" rel="noopener" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="#" target="_blank" rel="noopener" aria-label="Twitter">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+          <a href="mailto:amrabdelrazk2026@gmail.com" aria-label="Email">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#skills">المهارات</a></li>
+          <li><a href="#projects">المشاريع</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="mailto:amrabdelrazk2026@gmail.com">amrabdelrazk2026@gmail.com</a></li>
+          <li><a href="#">+20 100 000 0000</a></li>
+          <li><a href="#">القاهرة، مصر</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; <span id="year"></span> amrabdelrazk@copy2026
+    </div>
+  </div>
+</footer>
+
+<!-- ✅ ملف JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
